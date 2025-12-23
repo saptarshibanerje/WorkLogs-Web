@@ -1,0 +1,81 @@
+@model WorkLogs.Web.Models.ReportViewModel
+@{
+    ViewData["Title"] = "Reports";
+}
+
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col">
+            <h1 class="h3"><i class="bi bi-graph-up"></i> Reports</h1>
+            <p class="text-muted">Generate and export work log reports</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0">Generate Report</h5>
+        </div>
+        <div class="card-body">
+            <form asp-action="Generate" method="post">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="mb-3">
+                            <label asp-for="StartDate" class="form-label"></label>
+                            <input asp-for="StartDate" class="form-control" type="date" />
+                            <span asp-validation-for="StartDate" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="mb-3">
+                            <label asp-for="EndDate" class="form-label"></label>
+                            <input asp-for="EndDate" class="form-control" type="date" />
+                            <span asp-validation-for="EndDate" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="mb-3">
+                            <label class="form-label">&nbsp;</label>
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="bi bi-play-circle"></i> Generate Report
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+            <hr/>
+
+            <h6 class="mb-3">Export Options</h6>
+            <div class="btn-group" role="group">
+                <a href="@Url.Action("Export", new { format = "excel", startDate = Model.StartDate, endDate = Model.EndDate })" 
+                   class="btn btn-success">
+                    <i class="bi bi-file-earmark-excel"></i> Export to Excel
+                </a>
+                <a href="@Url.Action("Export", new { format = "pdf", startDate = Model.StartDate, endDate = Model.EndDate })" 
+                   class="btn btn-danger">
+                    <i class="bi bi-file-earmark-pdf"></i> Export to PDF
+                </a>
+                <a href="@Url.Action("Export", new { format = "csv", startDate = Model.StartDate, endDate = Model.EndDate })" 
+                   class="btn btn-info">
+                    <i class="bi bi-file-earmark-spreadsheet"></i> Export to CSV
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mt-3">
+        <div class="card-header">
+            <h5 class="mb-0">Report Preview</h5>
+        </div>
+        <div class="card-body">
+            <div class="text-center py-5">
+                <i class="bi bi-file-earmark-text" style="font-size: 3rem; color: #dee2e6;"></i>
+                <p class="text-muted mt-3">Generate a report to see the preview</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

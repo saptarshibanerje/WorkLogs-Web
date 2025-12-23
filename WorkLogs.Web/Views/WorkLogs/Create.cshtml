@@ -1,0 +1,204 @@
+@model WorkLogs.Web.Models.WorkLogViewModel
+
+@{
+    ViewData["Title"] = "Create Work Log";
+}
+
+<div class="container-fluid">
+    <!-- Page Header -->
+    <div class="row mb-5">
+        <div class="col-lg-8">
+            <h1 class="h2 mb-2">
+                <i class="bi bi-file-earmark-plus"></i> Create Work Log
+            </h1>
+            <p class="text-muted fs-5">Document your daily work activities and achievements</p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+            <a href="@Url.Action("Index")" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Back to List
+            </a>
+        </div>
+    </div>
+
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-white border-bottom">
+            <h5 class="mb-0 text-primary">
+                <i class="bi bi-info-circle"></i> Work Log Details
+            </h5>
+        </div>
+        <div class="card-body p-4">
+            <form  asp-action="Create" method="post" id="workLogForm">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger d-none"></div>
+                
+                <div class="row g-4 mb-4">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="WorkLogDate" class="form-label fw-semibold">
+                                <i class="bi bi-calendar3"></i> Date
+                            </label>
+                            <input asp-for="WorkLogDate" class="form-control form-control-lg" type="date" required />
+                            <span asp-validation-for="WorkLogDate" class="text-danger small"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="Title" class="form-label fw-semibold">
+                                <i class="bi bi-pencil"></i> Title
+                            </label>
+                            <input asp-for="Title" class="form-control form-control-lg" placeholder="Enter work log title (e.g., Daily Work - Dec 23, 2025)" required />
+                            <span asp-validation-for="Title" class="text-danger small"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <h5 class="mb-1">
+                                <i class="bi bi-list-task text-primary"></i> Sections
+                            </h5>
+                            <p class="text-muted small mb-0">Add sections and items to organize your work log</p>
+                        </div>
+                        <button type="button" class="btn btn-primary" onclick="addSection()">
+                            <i class="bi bi-plus-circle"></i> Add Section
+                        </button>
+                    </div>
+                    <div id="sections-container" class="mt-3">
+                        <!-- Sections will be added dynamically -->
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <a href="@Url.Action("Index")" class="btn btn-lg btn-secondary">
+                        <i class="bi bi-x-circle"></i> Cancel
+                    </a>
+                    <button type="submit" class="btn btn-lg btn-primary">
+                        <i class="bi bi-save"></i> Create Work Log
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        let sectionCount = 0;
+
+        function addSection() {
+            const container = document.getElementById('sections-container');
+            const sectionDiv = document.createElement('div');
+            sectionDiv.className = 'card mb-3 border-0 shadow-sm section-card';
+            sectionDiv.innerHTML = `
+                <div class="card-header bg-light border-bottom d-flex justify-content-between align-items-center">
+                    <h6 class="mb-0">
+                        <i class="bi bi-folder"></i> Section ${sectionCount + 1}
+                    </h6>
+                    <button type="button" class="btn btn-sm btn-outline-danger" onclick="removeSection(this)">
+                        <i class="bi bi-trash"></i> Remove
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Section Name</label>
+                        <input type="text" 
+                               name="Sections[${sectionCount}].SectionName" 
+                               class="form-control" 
+                               placeholder="e.g., Development Tasks, Meetings, Issues Fixed" 
+                               required />
+                    </div>
+                    <input type="number" name="Sections[${sectionCount}].DisplayOrder" value="${sectionCount}" hidden />
+                    
+                    <div class="section-items" id="section-${sectionCount}-items">
+                        <!-- Items will be added here -->
+                    </div>
+                    
+                    <button type="button" class="btn btn-sm btn-outline-primary mt-2" onclick="addItem(${sectionCount})">
+                        <i class="bi bi-plus"></i> Add Item
+                    </button>
+                </div>
+            `;
+            container.appendChild(sectionDiv);
+            
+            // Add animation
+            sectionDiv.style.animation = 'fadeInUp 0.5s ease';
+            
+            // Add one item by default
+            addItem(sectionCount);
+            sectionCount++;
+        }
+
+        let itemCounts = {};
+
+        function addItem(sectionIndex) {
+            if (!itemCounts[sectionIndex]) {
+                itemCounts[sectionIndex] = 0;
+            }
+            
+            const itemsContainer = document.getElementById(`section-${sectionIndex}-items`);
+            const itemDiv = document.createElement('div');
+            itemDiv.className = 'card border-start border-primary border-3 mb-2 bg-light';
+            itemDiv.innerHTML = `
+                <div class="card-body p-3">
+                    <div class="d-flex gap-2">
+                        <input type="text" 
+                               name="Sections[${sectionIndex}].Items[${itemCounts[sectionIndex]}].Description" 
+                               class="form-control form-control-sm" 
+                               placeholder="Enter task or activity description" 
+                               required />
+                        <button type="button" class="btn btn-sm btn-outline-danger" onclick="this.closest('.card').remove()">
+                            <i class="bi bi-x"></i>
+                        </button>
+                    </div>
+                    <input type="number" name="Sections[${sectionIndex}].Items[${itemCounts[sectionIndex]}].DisplayOrder" value="${itemCounts[sectionIndex]}" hidden />
+                </div>
+            `;
+            itemsContainer.appendChild(itemDiv);
+            itemCounts[sectionIndex]++;
+        }
+
+        function removeSection(button) {
+            if (confirm('Are you sure you want to remove this section?')) {
+                button.closest('.section-card').remove();
+            }
+        }
+
+        // Add one section by default when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set today's date
+            const dateInput = document.querySelector('input[type="date"]');
+            if (dateInput && !dateInput.value) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.value = today;
+            }
+            
+            // Add first section
+            addSection();
+        });
+
+        // Form validation
+        document.getElementById('workLogForm')?.addEventListener('submit', function(e) {
+            const sections = document.querySelectorAll('.section-card');
+            if (sections.length === 0) {
+                e.preventDefault();
+                alert('Please add at least one section to the work log.');
+                return false;
+            }
+        });
+    </script>
+    
+    <style>
+        .section-card {
+            transition: all 0.3s ease;
+        }
+        
+        .section-card:hover {
+            transform: translateX(5px);
+        }
+    </style>
+}

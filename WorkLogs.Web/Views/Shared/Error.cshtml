@@ -1,0 +1,45 @@
+@model WorkLogs.Web.Models.ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card mt-5">
+                <div class="card-body text-center py-5">
+                    <i class="bi bi-exclamation-triangle text-danger" style="font-size: 4rem;"></i>
+                    <h1 class="text-danger mt-3">Oops! Something went wrong</h1>
+                    
+                    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                    {
+                        <div class="alert alert-danger mt-4" role="alert">
+                            <strong>Error Details:</strong>
+                            <p class="mb-0">@Model.ErrorMessage</p>
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-muted mt-3">We're sorry, but an unexpected error occurred.</p>
+                    }
+
+                    @if (Model.ShowRequestId)
+                    {
+                        <p class="text-muted small mt-3">
+                            <strong>Request ID:</strong> <code>@Model.RequestId</code>
+                        </p>
+                    }
+
+                    <div class="mt-4">
+                        <a href="@Url.Action("Index", "Home")" class="btn btn-primary">
+                            <i class="bi bi-house-door"></i> Go to Dashboard
+                        </a>
+                        <a href="javascript:history.back()" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Go Back
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

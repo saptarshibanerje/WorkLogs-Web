@@ -1,0 +1,128 @@
+@model WorkLogs.Web.Models.TemplateViewModel
+@{
+    ViewData["Title"] = "Create Template";
+}
+
+<div class="container-fluid">
+    <!-- Page Header -->
+    <div class="row mb-5">
+        <div class="col-lg-8">
+            <h1 class="h2 mb-2">
+                <i class="bi bi-layout-text-window-reverse"></i> Create Template
+            </h1>
+            <p class="text-muted fs-5">Create a reusable work log template for faster logging</p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+            <a href="@Url.Action("Index")" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Back to Templates
+            </a>
+        </div>
+    </div>
+
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-white border-bottom">
+            <h5 class="mb-0 text-primary">
+                <i class="bi bi-info-circle"></i> Template Details
+            </h5>
+        </div>
+        <div class="card-body p-4">
+            <form asp-action="Create" method="post" id="templateForm">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger d-none"></div>
+                
+                <div class="row g-4">
+                    <div class="col-12">
+                        <div class="form-group">
+                            <label asp-for="Name" class="form-label fw-semibold fs-5">
+                                <i class="bi bi-tag"></i> Template Name
+                            </label>
+                            <input asp-for="Name" 
+                                   class="form-control form-control-lg" 
+                                   placeholder="e.g., Daily Development Log, Weekly Status Report" 
+                                   required 
+                                   autofocus />
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                            <div class="form-text">
+                                <i class="bi bi-lightbulb"></i> Choose a descriptive name that helps you identify this template
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="form-group">
+                            <label asp-for="Description" class="form-label fw-semibold fs-5">
+                                <i class="bi bi-textarea-t"></i> Description
+                            </label>
+                            <textarea asp-for="Description" 
+                                      class="form-control" 
+                                      rows="4" 
+                                      placeholder="Describe the purpose and use case for this template&#10;&#10;Example: This template is used for daily standup meetings and includes sections for completed tasks, current work, and blockers."
+                                      required></textarea>
+                            <span asp-validation-for="Description" class="text-danger small"></span>
+                            <div class="form-text">
+                                <i class="bi bi-info-circle"></i> Explain when and how this template should be used
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <div class="alert alert-info border-0" style="background: linear-gradient(135deg, rgba(79, 172, 254, 0.1) 0%, rgba(0, 242, 254, 0.1) 100%);">
+                    <div class="d-flex align-items-start">
+                        <i class="bi bi-info-circle-fill fs-4 me-3"></i>
+                        <div>
+                            <h6 class="alert-heading mb-2">Template Benefits</h6>
+                            <ul class="mb-0 small">
+                                <li>Save time by reusing common work log structures</li>
+                                <li>Ensure consistency across your work logs</li>
+                                <li>Easily share standardized formats with your team</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mt-4">
+                    <a href="@Url.Action("Index")" class="btn btn-lg btn-secondary">
+                        <i class="bi bi-x-circle"></i> Cancel
+                    </a>
+                    <button type="submit" class="btn btn-lg btn-success">
+                        <i class="bi bi-check-circle"></i> Create Template
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Form validation
+        document.getElementById('templateForm')?.addEventListener('submit', function(e) {
+            const name = document.querySelector('input[name="Name"]').value.trim();
+            const description = document.querySelector('textarea[name="Description"]').value.trim();
+            
+            if (!name || !description) {
+                e.preventDefault();
+                alert('Please fill in all required fields.');
+                return false;
+            }
+            
+            // Show loading state
+            const submitBtn = this.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="bi bi-hourglass-split"></i> Creating...';
+        });
+    </script>
+    
+    <style>
+        .form-control:focus {
+            border-color: #4facfe;
+            box-shadow: 0 0 0 0.2rem rgba(79, 172, 254, 0.25);
+        }
+        
+        textarea.form-control {
+            resize: vertical;
+        }
+    </style>
+}

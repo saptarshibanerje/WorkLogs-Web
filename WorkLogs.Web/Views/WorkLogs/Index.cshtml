@@ -1,0 +1,83 @@
+@model List<WorkLogs.Web.Models.WorkLogViewModel>
+@{
+    ViewData["Title"] = "Work Logs";
+}
+
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col">
+            <h1 class="h3"><i class="bi bi-file-text"></i> Work Logs</h1>
+            <p class="text-muted">Manage your daily work logs</p>
+        </div>
+        <div class="col-auto">
+            <a href="@Url.Action("Create")" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> New Work Log
+            </a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            @if (Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Title</th>
+                                <th>User</th>
+                                <th>Sections</th>
+                                <th>Items</th>
+                                <th>Hours</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var log in Model)
+                            {
+                                <tr>
+                                    <td>@log.WorkLogDate.ToString("MMM dd, yyyy")</td>
+                                    <td>@log.Title</td>
+                                    <td>@log.UserName</td>
+                                    <td>@log.Sections.Count</td>
+                                    <td>@log.TotalItems</td>
+                                    <td>@log.TotalHours.ToString("F2")h</td>
+                                    <td>
+                                        @if (log.IsSent)
+                                        {
+                                            <span class="badge bg-success">Sent</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning">Draft</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <a href="@Url.Action("Details", new { id = log.Id })" class="btn btn-sm btn-primary" title="View">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                        <a href="@Url.Action("Edit", new { id = log.Id })" class="btn btn-sm btn-warning" title="Edit">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <i class="bi bi-inbox" style="font-size: 3rem; color: #dee2e6;"></i>
+                    <p class="text-muted mt-3">No work logs found. Create your first one!</p>
+                    <a href="@Url.Action("Create")" class="btn btn-primary">
+                        <i class="bi bi-plus-circle"></i> Create Work Log
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>

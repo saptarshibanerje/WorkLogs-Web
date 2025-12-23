@@ -1,0 +1,233 @@
+@model WorkLogs.Web.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container-fluid">
+    <!-- Page Header -->
+    <div class="row mb-5">
+        <div class="col-lg-8">
+            <h1 class="h2 mb-2">
+                <i class="bi bi-speedometer2"></i> Welcome Back!
+            </h1>
+            <p class="text-muted fs-5">Here's what's happening with your work logs today</p>
+            <p class="text-muted">
+                <i class="bi bi-calendar3"></i> @Model.TodayDate.ToString("dddd, MMMM dd, yyyy")
+            </p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+            <a href="@Url.Action("Create", "WorkLogs")" class="btn btn-primary btn-lg">
+                <i class="bi bi-plus-circle"></i> New Work Log
+            </a>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row mb-5 g-4">
+        <div class="col-lg-3 col-md-6">
+            <div class="card bg-primary text-white" style="min-height: 160px;">
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h6 class="card-title mb-0 fw-light opacity-75">Total Work Logs</h6>
+                            <i class="bi bi-file-text fs-3 opacity-75"></i>
+                        </div>
+                        <h2 class="mb-0 fw-bold display-4">@Model.TotalWorkLogs</h2>
+                    </div>
+                    <p class="mb-0 small opacity-75"><i class="bi bi-arrow-up"></i> All time logs</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="card bg-success text-white" style="min-height: 160px;">
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h6 class="card-title mb-0 fw-light opacity-75">Total Sections</h6>
+                            <i class="bi bi-list-task fs-3 opacity-75"></i>
+                        </div>
+                        <h2 class="mb-0 fw-bold display-4">@Model.TotalSections</h2>
+                    </div>
+                    <p class="mb-0 small opacity-75"><i class="bi bi-arrow-up"></i> Organized content</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="card bg-info text-white" style="min-height: 160px;">
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h6 class="card-title mb-0 fw-light opacity-75">Total Items</h6>
+                            <i class="bi bi-check2-square fs-3 opacity-75"></i>
+                        </div>
+                        <h2 class="mb-0 fw-bold display-4">@Model.TotalItems</h2>
+                    </div>
+                    <p class="mb-0 small opacity-75"><i class="bi bi-arrow-up"></i> Tasks tracked</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="card bg-warning text-dark" style="min-height: 160px;">
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h6 class="card-title mb-0 fw-light opacity-75">Active Users</h6>
+                            <i class="bi bi-people fs-3 opacity-75"></i>
+                        </div>
+                        <h2 class="mb-0 fw-bold display-4">@Model.ActiveUsers</h2>
+                    </div>
+                    <p class="mb-0 small opacity-75"><i class="bi bi-arrow-up"></i> Team members</p>
+                </div>
+            </div>
+        </div>
+    </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Work Logs -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card shadow-lg">
+                <div class="card-header bg-white">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">
+                            <i class="bi bi-clock-history text-primary"></i> Recent Work Logs
+                        </h5>
+                        <a href="@Url.Action("Index", "WorkLogs")" class="btn btn-sm btn-outline-primary">
+                            View All <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body p-0">
+                    @if (Model.RecentWorkLogs.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead>
+                                    <tr>
+                                        <th class="px-4 py-3">Date</th>
+                                        <th class="py-3">Title</th>
+                                        <th class="py-3">Sections</th>
+                                        <th class="py-3">Items</th>
+                                        <th class="py-3">Status</th>
+                                        <th class="py-3">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var log in Model.RecentWorkLogs.Take(10))
+                                    {
+                                        <tr>
+                                            <td class="px-4 py-3">
+                                                <i class="bi bi-calendar3 text-muted"></i>
+                                                @log.WorkLogDate.ToString("MMM dd, yyyy")
+                                            </td>
+                                            <td class="py-3 fw-semibold">@log.Title</td>
+                                            <td class="py-3">
+                                                <span class="badge bg-light text-dark">
+                                                    <i class="bi bi-list"></i> @log.Sections.Count
+                                                </span>
+                                            </td>
+                                            <td class="py-3">
+                                                <span class="badge bg-light text-dark">
+                                                    <i class="bi bi-check2"></i> @log.TotalItems
+                                                </span>
+                                            </td>
+                                            <td class="py-3">
+                                                @if (log.IsSent)
+                                                {
+                                                    <span class="badge" style="background: var(--success-gradient);">
+                                                        <i class="bi bi-check-circle"></i> Sent
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge" style="background: var(--warning-gradient);">
+                                                        <i class="bi bi-pencil"></i> Draft
+                                                    </span>
+                                                }
+                                            </td>
+                                            <td class="py-3">
+                                                <a href="@Url.Action("Details", "WorkLogs", new { id = log.Id })" class="btn btn-sm btn-primary">
+                                                    <i class="bi bi-eye"></i> View
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-5 my-5">
+                            <div class="mb-4">
+                                <i class="bi bi-inbox" style="font-size: 5rem; background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+                            </div>
+                            <h4 class="mb-3">No work logs yet</h4>
+                            <p class="text-muted mb-4">Start documenting your daily work and track your progress</p>
+                            <a href="@Url.Action("Create", "WorkLogs")" class="btn btn-primary btn-lg">
+                                <i class="bi bi-plus-circle"></i> Create Your First Work Log
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm" style="transition: all 0.3s ease;">
+                <div class="card-body text-center p-5">
+                    <div class="mb-4">
+                        <div class="d-inline-flex align-items-center justify-content-center" 
+                             style="width: 80px; height: 80px; border-radius: 20px; background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);">
+                            <i class="bi bi-file-earmark-plus" style="font-size: 2.5rem; background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+                        </div>
+                    </div>
+                    <h5 class="fw-bold mb-3">Create Work Log</h5>
+                    <p class="text-muted mb-4">Start logging your daily work activities and achievements</p>
+                    <a href="@Url.Action("Create", "WorkLogs")" class="btn btn-primary">
+                        Get Started <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm" style="transition: all 0.3s ease;">
+                <div class="card-body text-center p-5">
+                    <div class="mb-4">
+                        <div class="d-inline-flex align-items-center justify-content-center" 
+                             style="width: 80px; height: 80px; border-radius: 20px; background: linear-gradient(135deg, rgba(79, 172, 254, 0.1) 0%, rgba(0, 242, 254, 0.1) 100%);">
+                            <i class="bi bi-layout-text-window" style="font-size: 2.5rem; background: var(--success-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+                        </div>
+                    </div>
+                    <h5 class="fw-bold mb-3">Manage Templates</h5>
+                    <p class="text-muted mb-4">Create and manage reusable templates for efficiency</p>
+                    <a href="@Url.Action("Index", "Templates")" class="btn btn-success">
+                        View Templates <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm" style="transition: all 0.3s ease;">
+                <div class="card-body text-center p-5">
+                    <div class="mb-4">
+                        <div class="d-inline-flex align-items-center justify-content-center" 
+                             style="width: 80px; height: 80px; border-radius: 20px; background: linear-gradient(135deg, rgba(240, 147, 251, 0.1) 0%, rgba(245, 87, 108, 0.1) 100%);">
+                            <i class="bi bi-graph-up" style="font-size: 2.5rem; background: var(--secondary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+                        </div>
+                    </div>
+                    <h5 class="fw-bold mb-3">Generate Reports</h5>
+                    <p class="text-muted mb-4">Export and analyze your work logs and performance</p>
+                    <a href="@Url.Action("Index", "Reports")" class="btn btn-danger">
+                        View Reports <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
